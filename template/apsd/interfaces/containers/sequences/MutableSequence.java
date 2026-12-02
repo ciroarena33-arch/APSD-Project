@@ -1,9 +1,8 @@
 package apsd.interfaces.containers.sequences;
 
-import apsd.classes.utilities.Natural; 
+import apsd.classes.utilities.Natural;  
 import apsd.interfaces.containers.base.MutableIterableContainer;
 import apsd.interfaces.containers.iterators.MutableForwardIterator;
-import apsd.interfaces.containers.iterators.ForwardIterator;
 
 /** Interface: Sequence & MutableIterableContainer con supporto alla scrittura tramite posizione. */
 public interface MutableSequence<T extends MutableSequence<T, Data>, Data> extends Sequence<T, Data>, MutableIterableContainer<T, Data> {

@@ -1,6 +1,6 @@
 package apsd.interfaces.containers.collections;
 
-import apsd.classes.utilities.Natural;
+import apsd.classes.utilities.Natural; 
 import apsd.interfaces.containers.base.ClearableContainer;
 import apsd.interfaces.containers.base.InsertableContainer;
 import apsd.interfaces.containers.base.IterableContainer;

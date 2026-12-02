@@ -1,9 +1,8 @@
 package apsd.classes.containers.deqs;
 
-import apsd.classes.utilities.Natural;
-// import apsd.classes.containers.collections.concretecollections.VList;
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.classes.utilities.Natural; 
+import apsd.classes.containers.collections.concretecollections.VList;
+import apsd.interfaces.containers.base.TraversableContainer;
 import apsd.interfaces.containers.collections.List;
 import apsd.interfaces.containers.deqs.Queue;
 
@@ -17,10 +16,27 @@ public class WQueue<Data>  implements Queue<WQueue<Data>, Data>{
 
   // protected final List<?, Data> lst;
 	protected final List<?, Data> lst;
+	
   // WQueue()
+	public WQueue(){
+		this.lst=new VList<>();
+	}
+	
   // WQueue(List<?, Data> lst)
+	public WQueue(List<?, Data> lst) {
+		this.lst=lst;
+	}
+	
   // WQueue(TraversableContainer<?, Data> con)
+	public WQueue(TraversableContainer<?, Data> con) {
+		this.lst=new VList<>(con);
+	}
+	
   // WQueue(List<?, Data> lst, TraversableContainer<?, Data> con)
+	public WQueue(List<?, Data> lst, TraversableContainer<?, Data> con) {
+		this.lst=lst;
+		con.TraverseForward(dat->{lst.Insert(dat); return false;});
+	}
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */
@@ -29,15 +45,13 @@ public class WQueue<Data>  implements Queue<WQueue<Data>, Data>{
   // Size
 	@Override
 	public Natural Size() {
-		// TODO Auto-generated method stub
-		return null;
+		return lst.Size();
 	}
 	
   // Empty
 	@Override
 	public WQueue<Data> Empty() {
-		// TODO Auto-generated method stub
-		return null;
+		return new WQueue<Data>();
 	}
 
   /* ************************************************************************ */
@@ -46,7 +60,7 @@ public class WQueue<Data>  implements Queue<WQueue<Data>, Data>{
 
   // Clear
 	public void Clear() {
-		
+		lst.Clear();
 	}
 
   /* ************************************************************************ */
@@ -56,25 +70,27 @@ public class WQueue<Data>  implements Queue<WQueue<Data>, Data>{
   // Head
 	@Override
 	public Data Head() {
-		return null;
+		if (lst.Size().IsZero()) return null;
+		else return lst.GetFirst();
 	}
 	
   // Dequeue
 	@Override
 	public void Dequeue() {
-		
+		if (lst.Size().IsNotZero()) lst.RemoveLast();
 	}
 	
   // HeadNDequeue
 	@Override
 	public Data HeadNDequeue() {
-		return null;
+		if (lst.Size().IsZero()) return null;
+		else return lst.LastNRemove();
 	}
 	
   // Enqueue
 	@Override
 	public void Enqueue(Data dat) {
-		
+		lst.InsertLast(dat);
 	}
 
 	
