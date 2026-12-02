@@ -1,3 +1,7 @@
 /LLChainBase.class
 /LLNode.class
 /VChainBase.class
+/LLChainBase$ListFRefIterator.class
+/LLChainBase$ListBRefIterator.class
+/LLChainBase$ListBIterator.class
+/LLChainBase$ListFIterator.class
