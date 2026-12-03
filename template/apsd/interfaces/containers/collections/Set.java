@@ -23,7 +23,7 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
   // IsEqual
 	@Override
 	default boolean IsEqual(TraversableContainer<?, Data> con) {
-		if (con == null) Size().IsZero();
+		if (con == null) return Size().IsZero();
 	    if (this == con) return true;
 	    if (!Size().equals(con.Size())) return false;
 	    return !TraverseForward(dat -> con.Multiplicity(dat).IsNotOne());
