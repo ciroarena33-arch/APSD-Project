@@ -26,8 +26,10 @@ public interface Stack<T extends Stack<T, Data>, Data> extends ClearableContaine
 	
   // SwapTop
 	default void SwapTop(Data dat) {
-		Pop();
-		Push(dat);
+		if (!IsEmpty() && dat != null) {
+			Pop();
+			Push(dat);
+		}
 	}
 	
   // TopNSwap

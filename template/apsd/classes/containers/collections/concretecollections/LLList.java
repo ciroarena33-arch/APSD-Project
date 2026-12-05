@@ -109,7 +109,7 @@ public class LLList<Data> extends LLChainBase<LLList<Data>, Data> implements Lis
 	@Override
 	public void InsertLast(Data dat) {
 		if(dat==null)return;
-		LLNode<Data> newnode=new LLNode<Data>(dat, headref.Get());
+		LLNode<Data> newnode=new LLNode<Data>(dat, null);
 		if (tailref.IsNull()) {
 		    headref.Set(newnode);
 		  } else {

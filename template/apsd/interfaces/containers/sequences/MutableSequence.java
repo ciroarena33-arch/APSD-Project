@@ -42,7 +42,7 @@ public interface MutableSequence<T extends MutableSequence<T, Data>, Data> exten
 	
   // SetLast
 	default void SetLast(Data dat) {
-		SetAt(dat, Size().Decrement());
+		SetAt(dat, IsEmpty() ? Natural.ZERO : Size().Decrement());
 	}
 	
   // GetNSetLast

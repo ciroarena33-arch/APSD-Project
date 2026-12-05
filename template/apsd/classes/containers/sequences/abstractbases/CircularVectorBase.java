@@ -48,6 +48,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
   /* ************************************************************************ */
 
   // Realloc
+	 @Override
 	 public void Realloc(Natural newsize) {
 		    if (newsize == null) { throw new NullPointerException("Natural cannot be null!"); }
 		    Data[] oldarr = arr;

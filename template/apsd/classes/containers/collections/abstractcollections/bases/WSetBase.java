@@ -28,14 +28,18 @@ abstract public class WSetBase<T extends WSetBase<T, Data, Chn>, Data, Chn exten
   // WSetBase(TraversableContainer<?, Data> con)
 	  public WSetBase(TraversableContainer<?, Data> con) {
 		    ChainAlloc();
-		    con.TraverseForward(dat -> { chn.InsertIfAbsent(dat); return false; });
+		    if (con != null) con.TraverseForward(dat -> { chn.InsertIfAbsent(dat); return false; });
 		  }
 	  
   // WSetBase(Chn chn, TraversableContainer<?, Data> con)
 	  public WSetBase(Chn chn, TraversableContainer<?, Data> con) {
-		    this.chn = chn;
-		    chn.Clear();
-		    con.TraverseForward(dat -> { chn.InsertIfAbsent(dat); return false; });
+		    if (chn != null) {
+		      this.chn = chn;
+		      this.chn.Clear();
+		    } else {
+		      ChainAlloc();
+		    }
+		    if (con != null) con.TraverseForward(dat -> { this.chn.InsertIfAbsent(dat); return false; });
 		  }
 
   /* ************************************************************************ */

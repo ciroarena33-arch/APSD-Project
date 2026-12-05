@@ -31,6 +31,7 @@ public class DynVector<Data> extends DynLinearVectorBase<DynVector<Data>, Data>{
   /* ************************************************************************ */
 
   // Empty
+	@Override
 	public DynVector<Data> Empty(){
 		return new DynVector<Data>();
 	}

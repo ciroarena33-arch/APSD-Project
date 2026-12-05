@@ -50,6 +50,8 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 	public ListFRefIterator() {}
 	
 	public ListFRefIterator(Box<LLNode<Data>> cur) {this.cur=cur;}
+
+	public ListFRefIterator(ListFRefIterator itr) {this.cur=itr.cur;}
 	
 	@Override
 	public boolean IsValid() {
@@ -93,7 +95,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 	
 	public ListBRefIterator() {Reset();}
 	
-	public ListBRefIterator(ListBRefIterator itr) {cur=itr.cur; arr=new Vector<>(itr.arr);}
+	public ListBRefIterator(ListBRefIterator itr) {cur=itr.cur; arr=(itr.arr == null) ? null : new Vector<>(itr.arr);}
 	
 	@Override
 	public boolean IsValid() {
@@ -188,7 +190,9 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
 		    public ListFIterator() { itr = FRefIterator(); }
 
-		    public ListFIterator(ListFIterator itr) { this.itr = itr.itr; }
+		    public ListFIterator(ListFIterator itr) {
+		      this.itr = new ListFRefIterator(itr.itr.IsValid() ? itr.itr.GetCurrent() : new Box<>());
+		    }
 
 		    @Override
 		    public boolean IsValid() { return itr.IsValid(); }
@@ -224,7 +228,12 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
 		    public ListBIterator() { itr = BRefIterator(); }
 
-		    public ListBIterator(ListBIterator itr) { this.itr = itr.itr; }
+		    public ListBIterator(ListBIterator itr) {
+		      this.itr = BRefIterator();
+		      while (this.itr.IsValid() && (!itr.IsValid() || this.itr.GetCurrent() != itr.itr.GetCurrent())) {
+		        this.itr.Prev();
+		      }
+		    }
 
 		    @Override
 		    public boolean IsValid() { return itr.IsValid(); }

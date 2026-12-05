@@ -24,7 +24,7 @@ public class WQueue<Data>  implements Queue<WQueue<Data>, Data>{
 	
   // WQueue(List<?, Data> lst)
 	public WQueue(List<?, Data> lst) {
-		this.lst=lst;
+		this.lst = (lst != null) ? lst : new VList<>();
 	}
 	
   // WQueue(TraversableContainer<?, Data> con)
@@ -34,8 +34,8 @@ public class WQueue<Data>  implements Queue<WQueue<Data>, Data>{
 	
   // WQueue(List<?, Data> lst, TraversableContainer<?, Data> con)
 	public WQueue(List<?, Data> lst, TraversableContainer<?, Data> con) {
-		this.lst=lst;
-		con.TraverseForward(dat->{lst.Insert(dat); return false;});
+		this.lst = (lst != null) ? lst : new VList<>();
+		if (con != null) con.TraverseForward(dat->{this.lst.Insert(dat); return false;});
 	}
 
   /* ************************************************************************ */
@@ -59,6 +59,7 @@ public class WQueue<Data>  implements Queue<WQueue<Data>, Data>{
   /* ************************************************************************ */
 
   // Clear
+	@Override
 	public void Clear() {
 		lst.Clear();
 	}

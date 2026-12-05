@@ -23,7 +23,7 @@ public class WStack<Data> implements Stack<WStack<Data>, Data>{
 	}
   // WStack(List<?, Data> lst)
 	public WStack(List<?, Data> lst) {
-		this.lst=lst;
+		this.lst = (lst != null) ? lst : new VList<>();
 	}
 	
   // WStack(TraversableContainer<?, Data> con)
@@ -32,8 +32,8 @@ public class WStack<Data> implements Stack<WStack<Data>, Data>{
 	}
   // WStack(List<?, Data> lst, TraversableContainer<?, Data> con)
 	public WStack(List<?, Data> lst, TraversableContainer<?, Data> con) {
-		this.lst=lst;
-		con.TraverseForward(dat->{lst.Insert(dat); return false;});
+		this.lst = (lst != null) ? lst : new VList<>();
+		if (con != null) con.TraverseForward(dat->{this.lst.Insert(dat); return false;});
 	}
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */
@@ -69,40 +69,38 @@ public class WStack<Data> implements Stack<WStack<Data>, Data>{
 	@Override
 	public Data Top() {
 		if (lst.Size().IsZero()) return null;
-		else return lst.GetLast();
+		else return lst.GetFirst();
 	}
 	
   // Pop
 	@Override
 	public void Pop() {
-		if (lst.Size().IsNotZero()) lst.RemoveLast();
+		if (lst.Size().IsNotZero()) lst.RemoveFirst();
 	}
 	
   // TopNPop
 	@Override
 	public Data TopNPop() {
 		if (lst.Size().IsZero()) return null;
-		else return lst.LastNRemove();
+		else return lst.FirstNRemove();
 	}
 	
   // SwapTop
 	@Override
 	public void SwapTop(Data dat) {
-		Pop();
-		Push(dat);
+		if (lst.Size().IsNotZero()) lst.SetFirst(dat);
 	}
 	
   // TopNSwap
 	@Override
 	public Data TopNSwap(Data dat) {
-		Data top=Top();
-		SwapTop(dat);
-		return top;
+		if (lst.Size().IsZero()) return null;
+		else return lst.GetNSetFirst(dat);
 	}
   // Push
 	@Override
 	public void Push(Data dat) {
-		lst.InsertLast(dat);
+		lst.InsertFirst(dat);
 	}
 
 }

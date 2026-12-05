@@ -31,7 +31,9 @@ extends WSetBase<T, Data, Chn> implements OrderedSet<T, Data>{
   /* ************************************************************************ */
 
   // IsEqual
-	public boolean IsEqual(WOrderedSetBase<?, Data, Chn> con) { return chn.IsEqual(con); }
+	public boolean IsEqual(WOrderedSetBase<?, Data, Chn> con) {
+		return (con == null) ? Size().IsZero() : chn.IsEqual(con.chn);
+	}
 
   /* ************************************************************************ */
   /* Override specific member functions from OrderedSet                       */

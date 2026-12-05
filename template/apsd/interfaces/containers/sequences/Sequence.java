@@ -34,10 +34,12 @@ public interface Sequence<T extends Sequence<T, Data>, Data> extends IterableCon
 	}
   // Search
 	default Natural Search(Data dat) {
-		for(int i=0; i<Size().ToLong(); i++) {
-			Data elm = GetAt(Natural.Of(i));
-			if ((elm == dat) || (elm != null && dat != null && elm.equals(dat))) {
-			return Natural.Of(i);}
+		ForwardIterator<Data> itr = FIterator();
+		for (long idx = 0L; itr.IsValid(); idx++) {
+			Data elm = itr.DataNNext();
+			if ((elm == dat) || (elm != null && elm.equals(dat))) {
+				return Natural.Of(idx);
+			}
 		}
 		return null;
 	}

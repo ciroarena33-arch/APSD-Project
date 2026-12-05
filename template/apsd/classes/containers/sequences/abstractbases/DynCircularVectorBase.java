@@ -70,6 +70,7 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
   /* ************************************************************************ */
 
   // Realloc
+	 @Override
 	 public void Realloc(Natural newcapacity) {
 		    super.Realloc(newcapacity);
 		    if (size > newcapacity.ToLong()) {
