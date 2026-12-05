@@ -78,7 +78,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 	@Override
 	public void Next() {
 		if(!IsValid()) throw new IllegalStateException("A Iterator terminated");
-		cur.Get().GetNext();
+		cur=cur.Get().GetNext();
 	}
 }
 	

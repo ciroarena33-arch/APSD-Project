@@ -31,7 +31,7 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
   
   // Shrink
   default void Shrink() {  
-	  if((long) (Capacity().ToLong()/SHRINK_FACTOR)<Size().ToLong())	{Realloc(Natural.Of((long) (Capacity().ToLong()/SHRINK_FACTOR)));}
+	 Realloc(Natural.Of((long) (Capacity().ToLong()/SHRINK_FACTOR)));
   };
   
   /* ************************************************************************ */

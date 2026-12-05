@@ -23,6 +23,7 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
 	
   // RemoveOccurrences
 	default void RemoveOccurrences(Data dat) {
+		if(dat==null)return;
 		Filter(elm -> !elm.equals(dat));
 	}
 	

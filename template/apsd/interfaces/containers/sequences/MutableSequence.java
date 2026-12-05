@@ -54,8 +54,8 @@ public interface MutableSequence<T extends MutableSequence<T, Data>, Data> exten
 	
   // Swap
 	default void Swap(Natural fst, Natural snd) {
-		long idx1=fst.ToLong();
-		long idx2=snd.ToLong();
+		long idx1=ExcIfOutOfBound(fst);
+		long idx2=ExcIfOutOfBound(snd);
 		if(idx1==idx2)return;
 		SetAt(GetNSetAt(GetAt(snd),fst), snd);
 	}

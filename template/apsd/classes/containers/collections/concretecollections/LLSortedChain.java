@@ -293,7 +293,8 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
   /* Override specific member functions from Chain                            */
   /* ************************************************************************ */
 
-  // InsertIfAbsent@Override
+  // InsertIfAbsent
+	  @Override
 	  public boolean InsertIfAbsent(Data dat) {
 		if (dat == null) return false;
 		LLNode<Data> prd = PredFind(dat);

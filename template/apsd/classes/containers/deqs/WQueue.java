@@ -77,14 +77,14 @@ public class WQueue<Data>  implements Queue<WQueue<Data>, Data>{
   // Dequeue
 	@Override
 	public void Dequeue() {
-		if (lst.Size().IsNotZero()) lst.RemoveLast();
+		if (lst.Size().IsNotZero()) lst.RemoveFirst();
 	}
 	
   // HeadNDequeue
 	@Override
 	public Data HeadNDequeue() {
 		if (lst.Size().IsZero()) return null;
-		else return lst.LastNRemove();
+		else return lst.FirstNRemove();
 	}
 	
   // Enqueue

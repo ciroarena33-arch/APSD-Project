@@ -61,14 +61,15 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
 		long enidx = end.ToLong();
 		if(stidx <= enidx && enidx <= Size().ToLong()) {
 			long len = num.ToLong();
-			long wrt = enidx + len;
-			if(wrt>Size().ToLong()) { wrt=Size().Decrement().ToLong(); }
+			if(len==0)return;
+			long wrt = enidx + len - 1;
+			if(wrt>=Size().ToLong()) { wrt=Size().Decrement().ToLong(); }
 			long ldr = wrt - len;
-			for(; ldr > stidx; ldr--, wrt--) {
+			for(; ldr >= stidx; ldr--, wrt--) {
 				Natural natldr=Natural.Of(ldr);
 				SetAt(GetAt(natldr), Natural.Of(wrt));
 			}
-			for(; wrt > stidx; wrt--) {
+			for(; wrt >= stidx; wrt--) {
 				SetAt(null, Natural.Of(wrt));
 			}
 		}
